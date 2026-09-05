@@ -1,0 +1,17 @@
+/node_modules
+/oh_modules
+/local.properties
+/.idea
+**/build
+/.hvigor
+.cxx
+/.clangd
+/.clang-format
+/.clang-tidy
+**/.test
+/.appanalyzer
+# AgentTeams 运行时状态
+/.agent-teams
+# 图集烘焙工具的本地环境（脚本 bake_atlas.py 入库，venv/缓存不入）
+/tools/.venv-atlas/
+/tools/.uv-cache/

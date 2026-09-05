@@ -1,0 +1,92 @@
+# Define project specific obfuscation rules here.
+# You can include the obfuscation configuration files in the current module's build-profile.json5.
+#
+# For more details, see
+#   https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/source-obfuscation
+
+# Obfuscation options:
+# -disable-obfuscation: disable all obfuscations
+# -enable-property-obfuscation: obfuscate the property names
+# -enable-toplevel-obfuscation: obfuscate the names in the global scope
+# -compact: remove unnecessary blank spaces and all line feeds
+# -remove-log: remove all console.* statements
+# -print-namecache: print the name cache that contains the mapping from the old names to new names
+# -apply-namecache: reuse the given cache file
+
+# Keep options:
+# -keep-property-name: specifies property names that you want to keep
+# -keep-global-name: specifies names that you want to keep in the global scope
+
+-enable-property-obfuscation
+-enable-toplevel-obfuscation
+-enable-filename-obfuscation
+-enable-export-obfuscation
+
+# NAPI exports — accessed by property name on the imported module object.
+# Without these the release build would call a renamed property that the
+# .so does not expose, and pingNative would throw "is not a function".
+-keep-property-name
+pingNative
+tcpEcho
+sshConnect
+sshAuthPassword
+sshExec
+sshOpenShell
+sshChannelWrite
+sshResizePty
+sshChannelClose
+sshDisconnect
+# M6-4 public-key auth bridge (raw two-phase API on Index.d.ts)
+sshAuthPublicKey
+sshSubmitSignature
+addEventListener
+removeEventListener
+# DTO fields on objects returned/consumed by NAPI — accessed by string key
+session
+hostKey
+type
+sha256Base64
+raw
+output
+exitCode
+channelId
+sessionId
+kind
+data
+errorCode
+message
+# M6-4 signature-bridge fields: NativeEvent 'sign' (requestId/algo), the
+# signature arg of sshSubmitSignature, Credential.publicKeyOpenSsh, the signer
+# callback param, and the KeyStore identity field reserved by M6-5.
+requestId
+algo
+signature
+publicKeyOpenSsh
+signer
+userIdentity
+# M6 Navigation route names (docs/architecture.md §7) — pushPathByName/pageMap
+# resolve by literal string; kept as defense-in-depth against future non-literal use.
+HostList
+EditHost
+TerminalTabs
+KeyManager
+Settings
+About
+
+-keep-global-name
+pingNative
+tcpEcho
+sshConnect
+sshAuthPassword
+sshExec
+sshOpenShell
+sshChannelWrite
+sshResizePty
+sshChannelClose
+sshDisconnect
+# M6-4 public-key auth bridge — exported top-level names (defense-in-depth;
+# -keep-property-name is the load-bearing one, see docs/architecture.md §7)
+sshAuthPublicKey
+sshSubmitSignature
+addEventListener
+removeEventListener

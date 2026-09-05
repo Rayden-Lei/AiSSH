@@ -1,0 +1,20 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(cp CascadiaCode-2407.24/ttf/static/CascadiaMono-Regular.ttf .)",
+      "Bash(cp CascadiaCode-2407.24/ttf/static/CascadiaMono-Bold.ttf .)",
+      "Bash(rm -rf CascadiaCode-2407.24 JetBrainsMono-Regular.ttf JetBrainsMono-Bold.ttf)",
+      "WebSearch",
+      "WebFetch(domain:developer.huawei.com)",
+      "WebFetch(domain:medium.com)",
+      "WebFetch(domain:www.huaweicentral.com)",
+      "WebFetch(domain:kitemetric.com)",
+      "WebFetch(domain:www.seaxiang.com)",
+      "WebFetch(domain:www.cnblogs.com)",
+      "WebFetch(domain:harmonyosdev.csdn.net)",
+      "WebFetch(domain:gitee.com)",
+      "Bash(curl -sL \"https://gitee.com/openharmony/docs/raw/master/en/application-dev/reference/apis-arkui/arkui-ts/ts-basic-components-textinput.md\")",
+      "Bash(curl -sL \"https://gitee.com/openharmony/docs/raw/master/en/application-dev/reference/apis-arkui/arkui-ts/ts-text-common.md\")"
+    ]
+  }
+}
