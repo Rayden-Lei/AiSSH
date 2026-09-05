@@ -6,6 +6,14 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 AiSSH 是一款运行在华为手机（HarmonyOS Next）上的移动端 SSH 命令行客户端，使用 ArkTS / ArkUI 在 Stage 模型下原生开发。**实施进度见 `docs/architecture.md` §0/§10：M1–M4（NAPI + libssh2/mbedtls SSH 内核）已完成并真机验证，M5（VT 解析 + Canvas 终端渲染）代码已落地且真机渲染验证通过；M6/M7（持久化、公钥认证、SFTP、端口转发）待开发。** `pages/Index.ets` 目前是调试宿主（连接表单 + 按钮组 + 全屏终端），M6 起改造为 Navigation 宿主。环境迁移记录见 `docs/environment-macos-api26.md`。
 
+## 开源发布与同步（必读）
+
+- 本仓库（`~/ai/AiSSH`）的提交历史里含有签名口令与真机序列号，**禁止给本仓库添加任何远程或推送**。本地已安装 `.git/hooks/pre-push` 硬拦截，不要删除或绕过。
+- 对外公开的仓库是 `https://github.com/Rayden-Lei/AiSSH`，对应本地目录 `../AiSSH-public`，只包含干净的文件树，没有本仓库的历史。
+- 同步方式只有一种：本仓库提交后运行 `tools/sync-public.sh "提交说明" [--push]`，脚本用 `git archive HEAD` 覆盖公开仓库的文件树再提交。**不要**在两个仓库之间 merge、rebase、cherry-pick。
+- `build-profile.json5` 的 `signingConfigs` 保持为空，本机签名由 DevEco 自动生成；文档里不写真机序列号和证书路径，一律用占位符。
+- 完整流程、原因与恢复方式见 `docs/publishing.md`。
+
 ## 平台与工具链
 
 - **HarmonyOS Next，API 23**：`build-profile.json5` 中 `compatibleSdkVersion` 与 `targetSdkVersion` 均为 `6.1.0(23)`。引入新 API 前如需更高 SDK，必须同步上调这两个字段；不要使用仅 OpenHarmony 提供的 API —— `runtimeOS` 为 `HarmonyOS`。
