@@ -351,17 +351,17 @@ export struct HostListPage {
         } else {
           // 中间滚动区（min-height:0 由 layoutWeight + List 自身约束保证）
           List({ space: 10 }) {
-            ForEach(this.hosts, (host: Host) => {
+            Repeat<Host>(this.hosts).each((row: RepeatItem<Host>) => {
               ListItem() {
                 Row({ space: 12 }) {
                   Column({ space: 3 }) {
-                    Text(this.displayName(host))
+                    Text(this.displayName(row.item))
                       .fontSize(15)
                       .fontWeight(FontWeight.Medium)
                       .fontColor($r('app.color.text_primary'))
                       .maxLines(1)
                       .textOverflow({ overflow: TextOverflow.Ellipsis })
-                    Text(host.user + '@' + host.host + ':' + host.port.toString())
+                    Text(row.item.user + '@' + row.item.host + ':' + row.item.port.toString())
                       .fontSize(12)
                       .fontColor($r('app.color.text_secondary'))
                       .maxLines(1)
@@ -371,13 +371,13 @@ export struct HostListPage {
                   .layoutWeight(1)
 
                   Column({ space: 4 }) {
-                    Text(this.authBadge(host.authMethod))
+                    Text(this.authBadge(row.item.authMethod))
                       .fontSize(10)
                       .fontColor($r('app.color.accent'))
                       .padding({ left: 8, right: 8, top: 2, bottom: 2 })
                       .borderRadius(8)
                       .backgroundColor($r('app.color.tab_active_bg'))
-                    Text(this.connectingId === host.id ? '连接中…' : this.relativeTime(host.lastConnectedAt))
+                    Text(this.connectingId === row.item.id ? '连接中…' : this.relativeTime(row.item.lastConnectedAt))
                       .fontSize(11)
                       .fontColor($r('app.color.text_tertiary'))
                   }
@@ -387,11 +387,13 @@ export struct HostListPage {
                 .padding(14)
                 .borderRadius(12)
                 .backgroundColor($r('app.color.card_bg'))
-                .onClick((): void => { this.connectHost(host); })
+                .onClick((): void => { this.connectHost(row.item); })
                 .gesture(LongPressGesture()
-                  .onAction((): void => { this.confirmRemove(host); }))
+                  .onAction((): void => { this.confirmRemove(row.item); }))
               }
-            }, (host: Host): string => host.id)
+            })
+              .key((host: Host): string => host.id)
+              .virtualScroll()
           }
           .width('100%')
           .layoutWeight(1)
